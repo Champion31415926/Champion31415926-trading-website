@@ -100,7 +100,7 @@ The AI module (optional microservice) provides short-term directional prediction
 
 ### Backend
 1. Set up PostgreSQL and create a database (e.g., `trading_website`).
-2. Configure `application.yml` or `application.properties` with DB URL, user, password, and JWT secret.
+2. Provide the database username and password with environment variables or a gitignored `application-local.properties` file. See [Configuration](#configuration). Do not commit credentials.
 3. Build & run:
 ```bash
 # from backend root
@@ -128,24 +128,18 @@ Make sure `src/utils/request.js` `baseURL` points to backend API (e.g., `http://
 
 ## Configuration
 
-Place common settings in `application.yml`:
+Shared settings (server port, context path, datasource URL, and MyBatis) live in `src/main/resources/application.properties`.
 
-```yaml
-server:
-  port: 21090
-  servlet:
-    context-path: /api/trading-website/v1.0
+Database username and password are not committed. Supply them with environment variables:
 
-spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5432/trading_website
-    username: your_user
-    password: your_password
-
-jwt:
-  secret: your_jwt_secret
-  expire: 86400
+```bash
+export DB_USERNAME=your_db_username
+export DB_PASSWORD=your_db_password
 ```
+
+`SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` are also accepted.
+
+To use a file instead, copy `src/main/resources/application.properties.example` to `application-local.properties` in the project root or in `src/main/resources/`, then replace the placeholders. That filename is gitignored. It is imported only when present, and its values override the placeholders in `application.properties`. Environment variables override the local file.
 
 **CORS**: enable global CORS for dev (allow `http://localhost:21091`).
 
