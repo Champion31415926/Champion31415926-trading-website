@@ -1,0 +1,16 @@
+# Example only. Spring Boot does not load this file.
+# Placeholders only — do not put real credentials here.
+#
+# Copy this file to application-local.properties (gitignored) in the project
+# root or in src/main/resources/, then replace the placeholders with local
+# values. That file is imported when it exists and overrides
+# application.properties.
+#
+# Or skip the file and export environment variables instead:
+#   DB_USERNAME and DB_PASSWORD
+#   or SPRING_DATASOURCE_USERNAME and SPRING_DATASOURCE_PASSWORD
+# Environment variables override application-local.properties.
+
+spring.datasource.username=${DB_USERNAME}
+
+spring.datasource.password=${DB_PASSWORD}
